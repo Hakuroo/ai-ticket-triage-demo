@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Ticket Triage Demo</title>
+    <meta
+      name="description"
+      content="A Design Ops demo that turns messy creative requests into structured production tickets."
+    >
+    <link rel="stylesheet" href="ticket-triage.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Design Ops ticket triage</p>
+        <h1 id="page-title">Turn messy creative requests into clear production tickets.</h1>
+        <p>
+          Paste a fictional request or load a sample. The demo uses simple
+          keyword-based logic to simulate an AI-assisted triage workflow.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Ticket triage workspace">
+        <section class="input-panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <h2 id="input-title">Messy Request</h2>
+            <p>Use a fictional request. No real client data or confidential details.</p>
+          </div>
+
+          <div class="sample-actions" aria-label="Sample requests">
+            <button type="button" data-sample="landing">Landing page request</button>
+            <button type="button" data-sample="social">Social campaign request</button>
+            <button type="button" data-sample="urgent">Urgent revision request</button>
+          </div>
+
+          <label for="request-input">Request text</label>
+          <textarea id="request-input" rows="12" placeholder="Paste a messy creative request here..."></textarea>
+
+          <button class="primary-button" id="analyze-button" type="button">Analyze request</button>
+
+          <aside class="summary-box" aria-labelledby="summary-title">
+            <h2 id="summary-title">Design Ops Summary</h2>
+            <p id="summary-output">Analyze a request to see detected task type, clarification needs, and next step.</p>
+          </aside>
+        </section>
+
+        <section class="output-panel" aria-labelledby="ticket-title">
+          <div class="panel-heading output-heading">
+            <div>
+              <h2 id="ticket-title">Generated Ticket</h2>
+              <p>Jira-style draft for production planning and review.</p>
+            </div>
+            <button class="copy-button" id="copy-button" type="button">Copy ticket</button>
+          </div>
+
+          <pre class="ticket-output" id="ticket-output">Run the analysis to generate a structured ticket.</pre>
+        </section>
+
+        <section class="qa-panel" aria-labelledby="qa-title">
+          <div class="panel-heading">
+            <h2 id="qa-title">QA Checklist</h2>
+            <p>Checklist items can be reviewed before moving the task into production.</p>
+          </div>
+
+          <div class="qa-list">
+            <label>
+              <input type="checkbox" data-qa="brief">
+              Brief clarified
+            </label>
+            <label>
+              <input type="checkbox" data-qa="deliverables">
+              Deliverables listed
+            </label>
+            <label>
+              <input type="checkbox" data-qa="deadline">
+              Deadline confirmed
+            </label>
+            <label>
+              <input type="checkbox" data-qa="brand">
+              Brand guidelines checked
+            </label>
+            <label>
+              <input type="checkbox" data-qa="assets">
+              Assets available
+            </label>
+            <label>
+              <input type="checkbox" data-qa="mobile">
+              Mobile/responsive needs reviewed
+            </label>
+            <label>
+              <input type="checkbox" data-qa="human">
+              Final human review required
+            </label>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="ticket-triage.js"></script>
+  </body>
+</html>

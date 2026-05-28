@@ -1,0 +1,267 @@
+:root {
+  color-scheme: light;
+  --ink: #1f252c;
+  --muted: #65717d;
+  --surface: #f3f5f2;
+  --panel: #ffffff;
+  --line: #d9dfd6;
+  --green: #2f7d63;
+  --green-dark: #235f4b;
+  --amber: #c77928;
+  --coral: #c95f50;
+  --shadow: 0 22px 60px rgba(31, 37, 44, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(47, 125, 99, 0.12), transparent 28rem),
+    linear-gradient(315deg, rgba(201, 95, 80, 0.1), transparent 24rem),
+    var(--surface);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.intro {
+  max-width: 820px;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--green-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.intro p:last-child {
+  max-width: 680px;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  grid-template-areas:
+    "input output"
+    "qa output";
+  gap: 1rem;
+  align-items: start;
+}
+
+.input-panel,
+.output-panel,
+.qa-panel,
+.summary-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.input-panel {
+  grid-area: input;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.output-panel {
+  grid-area: output;
+  padding: 1.25rem;
+}
+
+.qa-panel {
+  grid-area: qa;
+  padding: 1.25rem;
+}
+
+.panel-heading h2,
+.summary-box h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+.panel-heading p,
+.summary-box p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.output-heading {
+  display: flex;
+  gap: 1rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.sample-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.sample-actions button,
+.copy-button {
+  min-height: 2.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sample-actions button:hover,
+.sample-actions button:focus-visible,
+.copy-button:hover,
+.copy-button:focus-visible {
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.input-panel label {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  min-height: 14rem;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.9rem;
+  color: var(--ink);
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+.primary-button {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+  background: var(--green-dark);
+}
+
+.summary-box {
+  padding: 1rem;
+  border-left: 4px solid var(--amber);
+  box-shadow: none;
+}
+
+.ticket-output {
+  min-height: 42rem;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfb;
+  color: #2d3339;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.qa-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.qa-list label {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.qa-list input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0.16rem 0 0;
+  accent-color: var(--green);
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(47, 125, 99, 0.28);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .app {
+    width: min(100% - 1.25rem, 1220px);
+    padding: 2rem 0;
+  }
+
+  .intro h1 {
+    font-size: 2.45rem;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "input"
+      "qa"
+      "output";
+  }
+
+  .output-heading {
+    display: grid;
+  }
+
+  .copy-button {
+    width: 100%;
+  }
+
+  .ticket-output {
+    min-height: 26rem;
+  }
+}
